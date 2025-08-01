@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/style.css" />
+        <title><%= title %></title>
+    </head>
+    <body>
+        <h1><%= title %></h1>
+        <%- include("partials/errors.ejs") %>
+        <form
+            class="update-user-form"
+            action="/<%= user.id %>/update"
+            method="POST"
+        >
+            <input
+                type="text"
+                name="firstName"
+                value="<%= user.firstName %>"
+                required
+                id="firstName"
+            />
+            <input
+                type="text"
+                name="lastName"
+                value="<%= user.lastName %>"
+                required
+                id="lastName"
+            />
+            <input
+                type="email"
+                name="email"
+                value="<%= user.email %>"
+                id="email"
+            />
+            <input type="number" name="age" value="<%= user.age %>" id="age" />
+            <textarea name="bio" rows="3" cols="40"><%= user.bio %></textarea>
+            <button class="submit" type="submit">Update User</button>
+        </form>
+        <a class="link" href="/">Back to home</a>
+    </body>
+</html>

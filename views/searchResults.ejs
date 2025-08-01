@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/style.css" />
+        <title><%= title %></title>
+    </head>
+    <body>
+        <h1><%= title %></h1>
+        <ul>
+            <% if (searchResult && searchResult.length > 0) { %> <%
+            searchResult.forEach(function(user) { %>
+            <li class="user">
+                <span>ID: </span> <%= user.id %> | <span>Name: </span> <%=
+                user.firstName %> <%= user.lastName %> |
+                <span>Email: </span> <%= user.email %> | <% if (user.age) { %>
+                <span>Age: </span> <%= user.age %> | <% } %> <% if (user.bio) {
+                %> <span>Bio: </span> <%= user.bio %><% } %>
+            </li>
+            <% }); %> <% } else { %>
+            <p>No users found</p>
+            <% } %>
+        </ul>
+        <a class="link" href="/">Back to Home</a>
+    </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/style.css" />
+        <title><%= title %></title>
+    </head>
+    <body>
+        <h1><%= title %></h1>
+        <ul>
+            <% if (locals.users) {%> <% users.forEach(function(user) { %>
+            <div class="user">
+                <li>
+                    <span>ID: </span> <%= user.id %> | <span>Name: </span> <%=
+                    user.firstName %> <%= user.lastName %> |
+                    <span>Email: </span> <%= user.email %> | <% if (user.age) {
+                    %> <span>Age: </span> <%= user.age %> | <% } %> <% if
+                    (user.bio) { %> <span>Bio: </span> <%= user.bio %><% } %>
+                </li>
+                <a class="update-btn" href="/<%= user.id %>/update">Update</a>
+                <form
+                    action="/<%= user.id %>/delete"
+                    method="POST"
+                    style="display: inline"
+                >
+                    <button
+                        type="submit"
+                        onclick="return confirm('Are you sure you want to delete <%= user.firstName %> <%= user.lastName%>');"
+                    >
+                        Delete
+                    </button>
+                </form>
+            </div>
+            <% }) %> <% } %>
+        </ul>
+        <a class="link" href="/create">Create a user</a>
+        <div class="search">
+            <h2>Search:</h2>
+            <form class="search-form" action="/search" method="get">
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="Name, email or bio"
+                />
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </body>
+</html>
